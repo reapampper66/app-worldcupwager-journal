@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>世界杯投注 · 站点介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f7fa;
+            color: #1a2e35;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a {
+            color: #0f766e;
+            text-decoration: none;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+        a:hover {
+            color: #0b5d57;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            background: #ffffff;
+            box-shadow: 0 1px 8px rgba(0, 40, 40, 0.06);
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid #ccf0ed;
+        }
+        .nav-brand {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #0d6d63;
+            letter-spacing: 0.02em;
+        }
+        .nav-brand span {
+            background: #ccf0ed;
+            padding: 0.1rem 0.5rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-left: 6px;
+            color: #0b5d57;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            font-size: 0.95rem;
+        }
+        .nav-links a {
+            font-weight: 500;
+            padding: 0.3rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom-color: #0f766e;
+        }
+        @media (max-width: 580px) {
+            .top-nav {
+                flex-direction: column;
+                gap: 0.6rem;
+                align-items: stretch;
+            }
+            .nav-links {
+                justify-content: space-around;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* hero 轻量区域 */
+        .hero-light {
+            background: white;
+            padding: 2.8rem 1.8rem 2.4rem;
+            margin: 0 0 0.5rem;
+            border-radius: 0 0 36px 36px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.06);
+        }
+        .hero-light h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #114a44;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero-light h1 em {
+            font-style: normal;
+            background: linear-gradient(120deg, #ccf0ed 0%, #b3e6e0 80%);
+            padding: 0 0.3rem;
+        }
+        .hero-light p {
+            max-width: 680px;
+            color: #2d4a4f;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+        .hero-tag {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background: #e7f6f3;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #0d6d63;
+            border: 1px solid #c2e5e0;
+        }
+
+        /* 核心内容容器 */
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.2rem 2.5rem;
+        }
+
+        /* 站点介绍与可信说明 */
+        .trust-block {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem 2rem 1.8rem;
+            margin: 1.8rem 0 2.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border-left: 6px solid #0f766e;
+        }
+        .trust-block h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #1a3a3a;
+            margin-bottom: 1rem;
+        }
+        .trust-block p {
+            margin-bottom: 1.2rem;
+        }
+        .trust-highlight {
+            background: #f0fcf9;
+            padding: 1rem 1.6rem;
+            border-radius: 32px;
+            margin: 1.2rem 0 0.5rem;
+            display: inline-block;
+            font-weight: 500;
+            border: 1px solid #b8e0da;
+        }
+
+        /* 场景模块 — 三个网格卡片 */
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin: 2.2rem 0 3rem;
+        }
+        .scene-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem 1.8rem;
+            box-shadow: 0 6px 18px rgba(15, 118, 110, 0.06);
+            border: 1px solid #d9eee9;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+        .scene-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(15, 118, 110, 0.10);
+            border-color: #a8d5cf;
+        }
+        .scene-icon {
+            display: inline-block;
+            background: #ccf0ed;
+            padding: 0.5rem 0.85rem;
+            border-radius: 80px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #0f5e58;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+        .scene-card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            color: #114a44;
+        }
+        .scene-card p {
+            color: #2c4a4e;
+            margin-bottom: 0.8rem;
+        }
+        .scene-card a {
+            font-weight: 500;
+        }
+        @media (max-width: 720px) {
+            .scenes-grid {
+                grid-template-columns: 1fr;
+                gap: 1.4rem;
+            }
+        }
+
+        /* 常见说明 — 轻faq */
+        .faq-summary {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 2rem 2.2rem;
+            margin: 1.8rem 0 2.5rem;
+            border: 1px solid #d5e9e5;
+        }
+        .faq-summary h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #114a44;
+            margin-bottom: 1.5rem;
+        }
+        .faq-item {
+            margin-bottom: 1.4rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #d0e2dd;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .faq-question {
+            font-weight: 600;
+            color: #1a403e;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+        .faq-question::before {
+            content: '▎';
+            color: #0f766e;
+            font-weight: 700;
+        }
+        .faq-answer {
+            color: #2e4d50;
+            padding-left: 1.2rem;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            padding: 2rem 0 1.5rem;
+            border-top: 1px solid #d5e9e5;
+            color: #396267;
+            font-size: 0.9rem;
+            background: #f5fcfb;
+            border-radius: 48px 48px 0 0;
+            margin-top: 1.5rem;
+        }
+        .footer-note small {
+            display: block;
+            opacity: 0.7;
+        }
+
+        /* 按钮点缀 */
+        .dot-accent {
+            color: #0f766e;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 480px) {
+            .hero-light h1 {
+                font-size: 1.6rem;
+            }
+            .trust-block {
+                padding: 1.5rem 1.2rem;
+            }
+            .faq-summary {
+                padding: 1.5rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav class="top-nav">
+    <div class="nav-brand">
+        ⚽ 世界杯投注 <span>info</span>
+    </div>
+    <div class="nav-links">
+        <a href="#trust">可信说明</a>
+        <a href="#scenes">常见场景</a>
+        <a href="#faq">常见说明</a>
+    </div>
+</nav>
+
+<!-- Hero 区域 -->
+<section class="hero-light">
+    <h1>关于 <em>世界杯投注</em> 的一点介绍</h1>
+    <p>无论你是刚接触世界杯赛事的投注，还是想了解一个相对可靠的站点，这里都从日常角度聊聊我们所知道的信息。保持理性，慢慢熟悉。</p>
+    <div class="hero-tag">
+        <span>⚡ 站点 · 可信说明</span>
+        <span>🌍 赛事视角</span>
+    </div>
+</section>
+
+<div class="container">
+
+    <!-- 站点介绍与可信说明（锚点） -->
+    <section id="trust" class="trust-block">
+        <h2>站点介绍 · 可信说明</h2>
+        <p>
+            <a href="https://app-worldcupwager.com">世界杯投注</a> 是一个提供世界杯赛事投注相关服务的站点。从我们了解的情况来看，该平台主要面向对世界杯投注有兴趣的用户，页面设计简洁，操作流程相对直观。需要明确的是，任何投注行为都包含不确定性，建议用户在使用前自行了解更多背景信息。
+        </p>
+        <p>
+            在可信方面，该站点采用常见的安全连接和数据保护措施，不过我们仍建议新用户先小范围体验，熟悉规则后再做进一步决策。世界杯投注本身带有一定娱乐属性，保持轻松心态更为重要。
+        </p>
+        <div class="trust-highlight">
+            ✓ 界面友好 · 基础信息透明 · 建议理性参与
+        </div>
+    </section>
+
+    <!-- 三个场景模块 -->
+    <section id="scenes">
+        <h2 style="font-size:1.35rem; font-weight:500; color:#114a44; margin-bottom:0.3rem;">常见使用场景</h2>
+        <p style="color:#2d5959; margin-bottom:0.2rem;">根据不同用户习惯，这里整理了几个典型方向。</p>
+
+        <div class="scenes-grid">
+            <div class="scene-card">
+                <div class="scene-icon">🏟️ 赛前</div>
+                <h3>赛事前瞻与信息</h3>
+                <p>很多用户会在比赛前通过 <a href="https://app-worldcupwager.com">世界杯投注</a> 查看队伍动态、赔率变化，作为个人判断的参考之一。</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-icon">📱 移动端</div>
+                <h3>手机快速查看</h3>
+                <p>站点对移动设备做了适配，即便在通勤或聚会时，也能随时打开 <a href="https://app-worldcupwager.com">世界杯投注</a> 浏览实时数据。</p>
+            </div>
+            <div class="scene-card">
+                <div class="scene-icon">🧾 说明与规则</div>
+                <h3>了解投注条款</h3>
+                <p>对于刚接触的人，花点时间阅读站内的规则说明是值得的。这也是 <a href="https://app-worldcupwager.com">世界杯投注</a> 页面中比较清晰的部分。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见说明（FAQ 摘要） -->
+    <section id="faq" class="faq-summary">
+        <h2>常见说明 · 几点提示</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">是否必须注册才能浏览？</div>
+            <div class="faq-answer">部分基础信息和赛事列表可以直接查看，但完整功能通常需要注册账户。具体以站点实际展示为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">投注有最低金额限制吗？</div>
+            <div class="faq-answer">根据页面说明，不同赛事可能有不同门槛。建议在 <a href="https://app-worldcupwager.com">世界杯投注</a> 的规则板块中确认最新数值。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">资金存取是否方便？</div>
+            <div class="faq-answer">该站点支持常见的存取方式，处理时间依赖具体渠道。初次操作时可先尝试小额，熟悉流程。</div>
+        </div>
+        <div style="margin-top:0.8rem; font-size:0.95rem; color:#2e6360; background:#f0fcf9; padding:0.6rem 1rem; border-radius:50px;">
+            💬 如果还有其他疑问，可以通过站内帮助页面或客服渠道进一步了解。
+        </div>
+    </section>
+
+    <!-- 一个微提醒 / 补充内容 -->
+    <div style="background: #e1f2ef; border-radius: 30px; padding: 1rem 1.8rem; margin: 0.5rem 0 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+        <span style="font-weight: 500; color: #0b5d57;">⚡ 小贴士：</span>
+        <span style="color: #1f504a;">投注前充分了解，量力而行，保持娱乐心态。</span>
+    </div>
+
+</div>
+
+<!-- 页脚 -->
+<footer class="footer-note">
+    <p>站点介绍页 · 关于 <a href="https://app-worldcupwager.com" style="font-weight:500;">世界杯投注</a></p>
+    <small>内容仅供信息参考，不构成任何诱导或承诺。请理性看待。</small>
+</footer>
+
+</body>
+</html>
